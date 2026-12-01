@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#090b10" />
+<title>TOXIC — Tournament Hub</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#090b10;--panel:#11151d;--panel2:#151b25;--line:rgba(255,255,255,.09);--muted:#8993a4;--text:#f4f6fa;--lime:#c7f36b;--cyan:#63e6d3;--red:#ff536b;--gold:#f2c66d;--radius:22px;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 5%,rgba(199,243,107,.09),transparent 27%),radial-gradient(ellipse at 90% 28%,rgba(99,230,211,.07),transparent 25%),var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh}button{font:inherit}.latin{font-family:'Space Grotesk',sans-serif;letter-spacing:.04em;direction:ltr;display:inline-block}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.18em;font-size:20px;direction:ltr}.brand-mark{width:35px;height:35px;border:1px solid rgba(199,243,107,.55);border-radius:11px;display:grid;place-items:center;color:var(--lime);font-size:18px;box-shadow:0 0 24px rgba(199,243,107,.12)}.top-tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:8px 13px;letter-spacing:.1em;direction:ltr;font-family:'Space Grotesk',sans-serif}.hero{padding:76px 0 48px;position:relative;overflow:hidden}.eyebrow{color:var(--lime);font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.22em;direction:ltr;display:flex;align-items:center;gap:10px}.eyebrow:before{content:'';width:28px;height:1px;background:var(--lime)}h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(66px,12vw,132px);line-height:.92;letter-spacing:-.075em;margin:19px 0 15px;font-weight:700;direction:ltr;text-shadow:0 0 55px rgba(199,243,107,.08)}h1 span{color:var(--lime)}.hero-sub{font-size:18px;color:#aab3c1;margin:0}.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:40px;flex-wrap:wrap}.format-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 17px;border:1px solid rgba(199,243,107,.24);background:rgba(199,243,107,.06);border-radius:13px;color:var(--lime);font-size:13px}.format-pill strong{font-family:'Space Grotesk',sans-serif;letter-spacing:.08em}.hero-note{font-size:12px;color:var(--muted)}.section{padding:35px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:19px}.section-kicker{font-family:'Space Grotesk',sans-serif;color:var(--lime);font-size:10px;letter-spacing:.2em;direction:ltr}.section h2{font-size:25px;margin:5px 0 0}.section-desc{font-size:12px;color:var(--muted);margin:0}.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.rule{background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:18px;padding:21px;min-height:145px}.rule-no{font-family:'Space Grotesk',sans-serif;color:var(--lime);font-size:11px;letter-spacing:.14em;direction:ltr}.rule h3{font-size:16px;margin:12px 0 7px}.rule p{font-size:13px;color:#aab3c1;line-height:1.85;margin:0}.captains{display:grid;grid-template-columns:1fr 1fr;gap:14px}.captain{border:1px solid var(--line);border-radius:20px;padding:21px;display:flex;align-items:center;justify-content:space-between;background:var(--panel);position:relative;overflow:hidden}.captain:after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;filter:blur(50px);opacity:.16;left:-30px;top:-40px;background:var(--lime)}.captain.bader:after{background:var(--cyan)}.captain-label{font-size:11px;color:var(--muted);margin-bottom:5px}.captain-name{font-size:24px;font-weight:700}.captain-side{font-family:'Space Grotesk',sans-serif;direction:ltr;color:var(--lime);font-size:11px;letter-spacing:.12em}.bader .captain-side{color:var(--cyan)}.scoreboard{background:linear-gradient(135deg,#171e28,#10141c);border:1px solid rgba(199,243,107,.18);border-radius:25px;padding:25px;position:relative;overflow:hidden}.score-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.live-label{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--lime);letter-spacing:.12em;font-family:'Space Grotesk',sans-serif;direction:ltr}.live-dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 12px var(--lime)}.score-caption{font-size:11px;color:var(--muted)}.score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:15px}.team-score{text-align:center}.team-score .name{font-size:14px;color:#b7c0ce}.team-score .num{font-family:'Space Grotesk',sans-serif;font-size:clamp(54px,8vw,78px);line-height:1.1;font-weight:700;color:var(--lime)}.team-score.b .num{color:var(--cyan)}.versus{font-family:'Space Grotesk',sans-serif;color:#5e6878;font-size:14px;letter-spacing:.15em}.progress{display:flex;gap:7px;margin-top:20px}.progress span{height:6px;border-radius:99px;background:#303846;flex:1}.progress span.a{background:var(--lime);box-shadow:0 0 12px rgba(199,243,107,.22)}.progress span.b{background:var(--cyan);box-shadow:0 0 12px rgba(99,230,211,.22)}.score-status{text-align:center;color:#aab3c1;font-size:12px;margin:15px 0 0;min-height:20px}.winner-banner{display:none;text-align:center;margin-top:16px;color:var(--lime);font-weight:700}.winner-banner.show{display:block}.games-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.game-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:21px;transition:.2s;position:relative;overflow:hidden}.game-card:hover{transform:translateY(-3px);border-color:rgba(199,243,107,.3)}.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.game-index{font-family:'Space Grotesk',sans-serif;color:#697486;font-size:11px;direction:ltr}.game-type{font-size:10px;color:var(--lime);border:1px solid rgba(199,243,107,.2);border-radius:99px;padding:5px 9px}.game-card h3{font-family:'Space Grotesk','IBM Plex Sans Arabic',sans-serif;font-size:25px;letter-spacing:.01em;margin:15px 0 8px;direction:ltr;text-align:right}.game-card p{font-size:13px;color:#aab3c1;line-height:1.9;margin:0;min-height:49px}.game-card .detail{margin-top:13px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:#7f8a9b}.game-card.placeholder{border-style:dashed;background:rgba(255,255,255,.018);display:flex;flex-direction:column;justify-content:center;min-height:205px}.question{font-family:'Space Grotesk',sans-serif;color:var(--lime);font-size:52px;line-height:1}.game-card.placeholder h3{font-size:17px;margin:10px 0 5px}.game-card.placeholder p{min-height:0}.record-controls{display:flex;gap:8px;margin-top:16px}.record-controls button{border:1px solid var(--line);background:#1b222d;color:#dce3ec;border-radius:10px;padding:9px 12px;font-size:11px;cursor:pointer;transition:.18s;flex:1}.record-controls button:hover{border-color:var(--lime);color:var(--lime)}.record-controls button:disabled{opacity:.35;cursor:not-allowed}.record-controls .award-a{border-color:rgba(199,243,107,.25)}.record-controls .award-b{border-color:rgba(99,230,211,.25)}.recorded{margin-top:10px;font-size:11px;color:var(--lime);min-height:16px}.reset-row{display:flex;justify-content:flex-start;margin-top:14px}.reset{background:transparent;color:#7e8999;border:1px solid var(--line);padding:8px 13px;border-radius:9px;font-size:11px;cursor:pointer}.reset:hover{color:var(--red);border-color:rgba(255,83,107,.4)}.footer{margin-top:45px;border-top:1px solid var(--line);padding:24px 0 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#697486;font-size:10px;letter-spacing:.08em}.footer strong{font-family:'Space Grotesk',sans-serif;color:#aeb8c6;direction:ltr}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#202936;border:1px solid rgba(199,243,107,.3);padding:11px 17px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.roster{width:100%;margin-top:15px;padding-top:14px;border-top:1px solid var(--line);position:relative;z-index:1}.roster-title{font-size:11px;color:var(--muted);margin-bottom:9px}.roster-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}.player-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border-radius:9px;background:#202936;border:1px solid var(--line);font-size:12px}.player-chip button{border:0;background:transparent;color:#9aa5b5;cursor:pointer;padding:0 2px;font-size:14px}.player-chip button:hover{color:var(--red)}.add-player{display:flex;gap:7px}.add-player input,.game-builder input,.game-builder textarea{min-width:0;width:100%;background:#0c1118;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 11px;font:inherit;font-size:12px;outline:none}.add-player input:focus,.game-builder input:focus,.game-builder textarea:focus{border-color:var(--lime)}.add-player button,.builder-submit{background:var(--lime);color:#11170b;border:0;border-radius:9px;padding:8px 13px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}.bader .add-player button{background:var(--cyan)}.game-builder{background:linear-gradient(145deg,rgba(199,243,107,.06),rgba(99,230,211,.035));border:1px solid rgba(199,243,107,.2);border-radius:18px;padding:20px;margin-top:18px}.game-builder h3{margin:0 0 6px;font-size:17px}.game-builder p{margin:0 0 14px;color:var(--muted);font-size:12px}.builder-fields{display:grid;grid-template-columns:1fr 1.5fr auto;gap:9px;align-items:start}.game-builder textarea{resize:vertical;min-height:38px}.game-card.custom-game{border-color:rgba(99,230,211,.24)}
+
+
+.mystery-editor{display:flex;gap:8px;margin:12px 0;position:relative;z-index:2}
+.mystery-editor input{flex:1;min-width:0;background:#0c1118;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 11px;font:inherit;font-size:12px;outline:none}
+.mystery-editor input:focus{border-color:var(--lime)}
+.mystery-editor button{background:var(--lime);color:#11170b;border:0;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+@media(max-width:520px){.mystery-editor{flex-direction:column}.mystery-editor button{width:100%}}
+
+@media(max-width:720px){.wrap{width:min(100% - 28px,560px)}.hero{padding:57px 0 35px}.rules-grid{grid-template-columns:1fr}.rule{min-height:0}.captains{grid-template-columns:1fr}.games-grid{grid-template-columns:1fr}.builder-fields{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.scoreboard{padding:19px}.hero-sub{font-size:15px}.top-tag{font-size:9px}}
+@media print{body{background:#090b10!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.record-controls,.reset-row{display:none}.game-card,.rule,.captain,.scoreboard{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <div class="brand"><span class="brand-mark">✳</span><span>TOXIC</span></div>
+  <div class="top-tag">OFFICIAL TOURNAMENT HUB&nbsp; / &nbsp;2026</div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">THE COMPETITION STARTS HERE</div>
+    <h1>TO<span>X</span>IC<span>.</span></h1>
+    <p class="hero-sub">بطولة احط رجلي في حلقك.</p>
+    <div class="hero-bottom">
+      <div class="format-pill"><strong>BEST OF 7</strong><span>·</span><span>أول فريق يفوز 4 العاب يفوز البطولة</span></div>
+      <div class="hero-note">I'll put my foot in your throat.</div>
+    </div>
+  </section>
+
+  <section class="section" id="rules">
+    <div class="section-head"><div><div class="section-kicker">01 / TOURNAMENT RULES</div><h2>قوانين البطولة</h2></div><p class="section-desc">اقرأ القوانين </p></div>
+    <div class="rules-grid">
+      <article class="rule"><div class="rule-no">RULE 01</div><h3>نظام البطولة — Best of 7</h3><p></p></article>
+      <article class="rule"><div class="rule-no">RULE 02</div><h3>اختيار اللعبة</h3><p>الفريق إلي يفوزلعبتين و يكون متقدم الفريق المتأخر بنتيجة يختار اللعب.</p></article>
+      <article class="rule"><div class="rule-no">RULE 03</div><h3>الكباتن</h3><p>كابتن الفريق الأول وسام، وكابتن الفريق الثاني بدر.  .</p></article>
+           <article class="rule"><div class="rule-no">RULE 06</div><h3>احتساب النقاط</h3><p>الفائز في كل لعبة يمنح فريقه نقطة واحدة. تُحدّث النتيجة في لوحة البطولة أدناه.</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-kicker">02 / TEAM LEADERS</div><h2>قادة الفرق</h2></div></div>
+    <div class="captains">
+      <article class="captain"><div style="width:100%"><div class="captain-label">كابتن الفريق الأول</div><div class="captain-name">وسام</div><div class="roster"><div class="roster-title">أعضاء فريق وسام</div><div class="roster-list" id="rosterA"></div><div class="add-player"><input id="playerA" type="text" maxlength="30" placeholder="اكتب اسم اللاعب"><button type="button" onclick="addPlayer('A')">+ إضافة</button></div></div></div><div class="captain-side">TEAM A / WASSAM</div></article>
+      <article class="captain bader"><div style="width:100%"><div class="captain-label">كابتن الفريق الثاني</div><div class="captain-name">بدر</div><div class="roster"><div class="roster-title">أعضاء فريق بدر</div><div class="roster-list" id="rosterB"></div><div class="add-player"><input id="playerB" type="text" maxlength="30" placeholder="اكتب اسم اللاعب"><button type="button" onclick="addPlayer('B')">+ إضافة</button></div></div></div><div class="captain-side">TEAM B / BADER</div></article>
+    </div>
+  </section>
+
+  <section class="section" id="score">
+    <div class="section-head"><div><div class="section-kicker">03 / LIVE SCORE</div><h2>لوحة النتائج</h2></div><p class="section-desc">سجّل نقطة الفائز بعد كل لعبة</p></div>
+    <div class="scoreboard">
+      <div class="score-top"><div class="live-label"><span class="live-dot"></span> LIVE SCOREBOARD</div><div class="score-caption">الهدف: 4 نقاط للفوز</div></div>
+      <div class="score-row">
+        <div class="team-score"><div class="name">فريق وسام</div><div class="num" id="scoreA">0</div></div>
+        <div class="versus">VS</div>
+        <div class="team-score b"><div class="name">فريق بدر</div><div class="num" id="scoreB">0</div></div>
+      </div>
+      <div class="progress" id="progress"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="score-status" id="status">البطولة على وشك أن تبدأ — بالتوفيق للفريقين.</div>
+      <div class="winner-banner" id="winner"></div>
+    </div>
+  </section>
+
+  <section class="section" id="games">
+    <div class="section-head"><div><div class="section-kicker">04 / THE GAME LINEUP</div><h2>الألعاب والتحديات</h2></div><p class="section-desc">كل لعبة = نقطة واحدة للفريق الفائز</p></div>
+    <div class="games-grid">
+      <article class="game-card" data-game="risk">
+        <div class="game-top"><span class="game-index">GAME 01</span><span class="game-type">FREE FOR ALL</span></div>
+        <h3>RISK</h3><p>الجميع ضد الجميع. الفائز في نهاية اللعبة هو من يجلب النقطة إلى فريقه.</p><div class="detail">نظام فردي — نقطة واحدة للفريق الذي يمثّله الفائز.</div>
+        <div class="record-controls"><button class="award-a" onclick="award('risk','A')">النقطة لوسام</button><button class="award-b" onclick="award('risk','B')">النقطة لبدر</button></div><div class="recorded" id="result-risk"></div>
+      </article>
+      <article class="game-card" data-game="bth">
+        <div class="game-top"><span class="game-index">GAME 02</span><span class="game-type">BEST OF THREE</span></div>
+        <h3>bth</h3><p>اللعبة من 3 راوندات . كل راوند يخلص عند وصول الفريق إلى 31 نقطة.</p><div class="detail">الفريق فائز هو من يفوز براوندين من أصل ثلاثة يحصل على نقطة البطولة.</div>
+        <div class="record-controls"><button class="award-a" onclick="award('bth','A')">النقطة لوسام</button><button class="award-b" onclick="award('bht','B')">النقطة لبدر</button></div><div class="recorded" id="result-bth"></div>
+      </article>
+      <article class="game-card" data-game="sinjeem">
+        <div class="game-top"><span class="game-index">GAME 03</span><span class="game-type">TEAM VS TEAM</span></div>
+        <h3>سين جيم</h3><p>فريق وسام ضد فريق بدر. التعاون والتنافس بين أعضاء كل فريق لحسم الفوز.</p><div class="detail">الفريق الفائز في سين جيم يحصل على نقطة واحدة.</div>
+        <div class="record-controls"><button class="award-a" onclick="award('sinjeem','A')">النقطة لوسام</button><button class="award-b" onclick="award('sinjeem','B')">النقطة لبدر</button></div><div class="recorded" id="result-sinjeem"></div>
+      </article>
+      <article class="game-card" data-game="monopoly">
+        <div class="game-top"><span class="game-index">GAME 04</span><span class="game-type">FREE FOR ALL</span></div>
+        <h3>MONOPOLY</h3><p>الجميع ضد الجميع. اللاعب الذي يفوز في النهاية يجلب النقطة إلى فريقه.</p><div class="detail">نظام فردي — نقطة واحدة للفريق الذي يمثّله الفائز.</div>
+        <div class="record-controls"><button class="award-a" onclick="award('monopoly','A')">النقطة لوسام</button><button class="award-b" onclick="award('monopoly','B')">النقطة لبدر</button></div><div class="recorded" id="result-monopoly"></div>
+      </article>
+      <article class="game-card placeholder" data-game="tbd1"><div class="question">?</div><h3 id="title-tbd1">GAME 05 — TO BE ANNOUNCED</h3>
+      <div class="mystery-editor"><input id="name-tbd1" type="text" maxlength="40" placeholder="اكتب اسم اللعبة هنا" aria-label="اسم اللعبة 05">
+      <button type="button" onclick="setMysteryGame('tbd1','05')">حفظ الاسم</button></div><p>اللعبة سيتم اختيارها لاحقاً.</p><div class="record-controls"><button class="award-a" onclick="award('tbd1','A')">النقطة لوسام</button><button class="award-b" onclick="award('tbd1','B')">النقطة لبدر</button></div><div class="recorded" id="result-tbd1"></div></article>
+      <article class="game-card placeholder" data-game="tbd2"><div class="question">?</div><h3 id="title-tbd2">GAME 06 — TO BE ANNOUNCED</h3>
+      <div class="mystery-editor"><input id="name-tbd2" type="text" maxlength="40" placeholder="اكتب اسم اللعبة هنا" aria-label="اسم اللعبة 06">
+      <button type="button" onclick="setMysteryGame('tbd2','06')">حفظ الاسم</button></div><p>اللعبة سيتم اختيارها لاحقاً.</p><div class="record-controls"><button class="award-a" onclick="award('tbd2','A')">النقطة لوسام</button><button class="award-b" onclick="award('tbd2','B')">النقطة لبدر</button></div><div class="recorded" id="result-tbd2"></div></article>
+      <article class="game-card placeholder" data-game="tbd3"><div class="game-top"><span class="game-index">GAME 07</span><span class="game-type">TO BE ANNOUNCED</span></div><div class="question">?</div><h3 id="title-tbd3">GAME 07 — TO BE ANNOUNCED</h3>
+      <div class="mystery-editor"><input id="name-tbd3" type="text" maxlength="40" placeholder="اكتب اسم اللعبة هنا" aria-label="اسم اللعبة 07">
+      <button type="button" onclick="setMysteryGame('tbd3','07')">حفظ الاسم</button></div><p>اللعبة السابعة — سيتم تحديدها لاحقاً.</p><div class="record-controls"><button class="award-a" onclick="award('tbd3','A')">النقطة لوسام</button><button class="award-b" onclick="award('tbd3','B')">النقطة لبدر</button></div><div class="recorded" id="result-tbd3"></div></article>
+    </div>
+    <div class="game-builder"><h3>إضافة لعبة جديدة <span class="latin" style="color:var(--lime);font-size:11px"> / ADD A GAME</span></h3><p>أضف لعبة جديدة إلى قائمة البطولة، وستظهر مباشرة مع أزرار تسجيل النقطة.</p><div class="builder-fields"><input id="newGameName" type="text" maxlength="40" placeholder="اسم اللعبة"><textarea id="newGameDesc" maxlength="220" placeholder="اكتب وصف اللعبة أو قوانينها (اختياري)"></textarea><button class="builder-submit" type="button" onclick="addGame()">+ إضافة اللعبة</button></div></div>
+    <div class="reset-row"><button class="reset" onclick="resetTournament()">إعادة ضبط النتائج</button></div>
+  </section>
+</main>
+<footer class="wrap footer"><span>TOXIC TOURNAMENT — PLAY WITH HONOUR.</span><strong>DESIGNED FOR THE COMPETITION.</strong><span>NO EXCUSES. JUST RESULTS.</span></footer>
+<div class="toast" id="toast">تم تسجيل النقطة</div>
+<script>
+const state={A:0,B:0,results:{}};
+const gameNames={risk:'RISK',bth:'bth',sinjeem:'سين جيم',monopoly:'MONOPOLY',tbd1:'GAME 05',tbd2:'GAME 06',tbd3:'GAME 07'};
+const rosters={A:[],B:[]};
+function saveSetup(){try{localStorage.setItem('toxic-rosters',JSON.stringify(rosters));localStorage.setItem('toxic-custom-games',JSON.stringify([...document.querySelectorAll('.custom-game')].map(c=>({id:c.dataset.game,name:c.querySelector('h3').textContent,desc:c.querySelector('.game-description')?.textContent||''}))));const mystery={};['tbd1','tbd2','tbd3'].forEach(id=>{const v=document.getElementById('name-'+id);if(v)mystery[id]=v.value;});localStorage.setItem('toxic-mystery-names',JSON.stringify(mystery));}catch(e){}}
+function renderRosters(){['A','B'].forEach(team=>{const host=document.getElementById('roster'+team);if(!host)return;host.innerHTML='';rosters[team].forEach((name,index)=>{const chip=document.createElement('span');chip.className='player-chip';const label=document.createElement('span');label.textContent=name;const remove=document.createElement('button');remove.type='button';remove.title='حذف اللاعب';remove.textContent='×';remove.onclick=()=>{rosters[team].splice(index,1);renderRosters();saveSetup();};chip.append(label,remove);host.appendChild(chip);});});}
+function addPlayer(team){const input=document.getElementById('player'+team),name=input.value.trim();if(!name){showToast('اكتب اسم اللاعب أولاً');return;}if(rosters[team].some(n=>n.toLowerCase()===name.toLowerCase())){showToast('هذا اللاعب مضاف بالفعل');return;}rosters[team].push(name);input.value='';renderRosters();saveSetup();showToast('تمت إضافة اللاعب إلى الفريق');}
+['A','B'].forEach(team=>{document.getElementById('player'+team).addEventListener('keydown',e=>{if(e.key==='Enter')addPlayer(team);});});
+function setMysteryGame(id,num){const input=document.getElementById('name-'+id),name=input.value.trim();if(!name){showToast('اكتب اسم اللعبة أولاً');return;}const title=document.getElementById('title-'+id);title.textContent=name;gameNames[id]=name;const card=document.querySelector('[data-game="'+id+'"]');card.classList.remove('placeholder');const tag=card.querySelector('.game-type');if(tag)tag.textContent='GAME '+num+' / CONFIRMED';const desc=card.querySelector('p');if(desc)desc.textContent='تم تحديد اللعبة — الفائز يحصل على نقطة واحدة لفريقه.';saveSetup();showToast('تم حفظ اسم اللعبة '+name);}
+function createGameCard(id,name,desc,save=true){if(document.querySelector('[data-game="'+id+'"]'))return;const card=document.createElement('article');card.className='game-card custom-game';card.dataset.game=id;const top=document.createElement('div');top.className='game-top';const index=document.createElement('span');index.className='game-index';index.textContent='CUSTOM GAME';const type=document.createElement('span');type.className='game-type';type.textContent='ADDED BY USER';top.append(index,type);const heading=document.createElement('h3');heading.textContent=name;const description=document.createElement('p');description.className='game-description';description.textContent=desc||'تمت إضافة هذه اللعبة إلى قائمة البطولة.';const detail=document.createElement('div');detail.className='detail';detail.textContent='الفائز يحصل على نقطة واحدة لفريقه.';const controls=document.createElement('div');controls.className='record-controls';const a=document.createElement('button');a.className='award-a';a.textContent='النقطة لوسام';a.onclick=()=>award(id,'A');const b=document.createElement('button');b.className='award-b';b.textContent='النقطة لبدر';b.onclick=()=>award(id,'B');controls.append(a,b);const recorded=document.createElement('div');recorded.className='recorded';recorded.id='result-'+id;card.append(top,heading,description,detail,controls,recorded);document.querySelector('.games-grid').appendChild(card);gameNames[id]=name;if(save)saveSetup();}
+function addGame(){const name=document.getElementById('newGameName').value.trim(),desc=document.getElementById('newGameDesc').value.trim();if(!name){showToast('اكتب اسم اللعبة أولاً');return;}const id='custom'+Date.now();createGameCard(id,name,desc,true);document.getElementById('newGameName').value='';document.getElementById('newGameDesc').value='';showToast('تمت إضافة اللعبة بنجاح');}
+function loadSetup(){try{const saved=JSON.parse(localStorage.getItem('toxic-rosters')||'null');if(saved&&Array.isArray(saved.A)&&Array.isArray(saved.B)){rosters.A=saved.A;rosters.B=saved.B;}const games=JSON.parse(localStorage.getItem('toxic-custom-games')||'[]');if(Array.isArray(games))games.forEach(g=>createGameCard(g.id,g.name,g.desc,false));const mystery=JSON.parse(localStorage.getItem('toxic-mystery-names')||'{}');['tbd1','tbd2','tbd3'].forEach((id,i)=>{if(mystery[id]){const input=document.getElementById('name-'+id);if(input)input.value=mystery[id];setMysteryGame(id,String(i+5).padStart(2,'0'));}});}catch(e){}renderRosters();}
+function award(game,team){
+  if(state.results[game]||state.A>=4||state.B>=4)return;
+  state.results[game]=team;state[team]++;
+  const label=team==='A'?'فريق وسام':'فريق بدر';
+  document.getElementById('result-'+game).textContent='✓ تم تسجيل النقطة — '+label;
+  const card=document.querySelector('[data-game="'+game+'"]');
+  card.querySelectorAll('button').forEach(b=>b.disabled=true);
+  updateBoard();showToast('تم تسجيل نقطة لـ '+label);
+}
+function updateBoard(){
+ document.getElementById('scoreA').textContent=state.A;
+ document.getElementById('scoreB').textContent=state.B;
+ const progress=document.getElementById('progress');progress.innerHTML='';
+ for(let i=0;i<7;i++){const s=document.createElement('span');if(i<state.A)s.className='a';else if(i<state.A+state.B)s.className='b';progress.appendChild(s)}
+ const status=document.getElementById('status'),winner=document.getElementById('winner');
+ if(state.A>=4||state.B>=4){const name=state.A>=4?'فريق وسام':'فريق بدر';status.textContent='انتهت البطولة — تم حسم اللقب.';winner.textContent='🏆 بطل بطولة TOXIC: '+name;winner.classList.add('show');document.querySelectorAll('.record-controls button').forEach(b=>b.disabled=true)}
+ else{winner.classList.remove('show');const diff=Math.abs(state.A-state.B);if(diff>=2)status.textContent=(state.A>state.B?'فريق بدر':'فريق وسام')+' متأخر بفارق فوزين — يحق له اختيار اللعبة التالية.';else status.textContent='المتبقي للوصول إلى اللقب: فريق وسام '+(4-state.A)+' · فريق بدر '+(4-state.B)+' نقاط.'}
+}
+function resetTournament(){if(!confirm('هل تريد إعادة ضبط جميع النتائج؟'))return;state.A=0;state.B=0;state.results={};document.querySelectorAll('.recorded').forEach(e=>e.textContent='');document.querySelectorAll('.record-controls button').forEach(b=>b.disabled=false);updateBoard();showToast('تمت إعادة ضبط البطولة')}
+let toastTimer;function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}
+loadSetup();
+updateBoard();
+</script>
+</body>
+</html>
